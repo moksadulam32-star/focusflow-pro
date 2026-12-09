@@ -1,0 +1,1 @@
+import React, { useState, useEffect } from 'react'; import { supabase } from './supabase'; export default function App() { const [tasks, setTasks] = useState([]); useEffect(() => { async function fetchTasks() { const { data } = await supabase.from('tasks').select('*'); if(data) setTasks(data); } fetchTasks(); }, []); return <div className='p-8'>FocusFlow Pro Loaded</div>; }
